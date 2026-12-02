@@ -14,6 +14,12 @@ connection to expose, which `Phalcon\Di\ServiceProviderInterface` classes
 register the site's services, and whether the mount runs a `Phalcon\Mvc\Micro`
 built from route handlers or a full `Phalcon\Mvc\Application` of your own.
 
+## See it in action
+
+[![Phalcon services in a Latte template](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/03-phalcon-services-in-latte.webp)](https://github.com/elcreator/videoassets/blob/main/aPhalcon/03-phalcon-services-in-latte.mp4)
+
+More: [all 15 demo clips](https://github.com/elcreator/videoassets/blob/main/aPhalcon/README.md)
+
 ---
 
 ## Requirements
@@ -75,6 +81,8 @@ return [
 ];
 ```
 
+[![Editing aphalcon.php in the manager](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/14-config-file.webp)](https://github.com/elcreator/videoassets/blob/main/aPhalcon/14-config-file.mp4)
+
 ### What is in the DI before your providers run
 
 | Service | What it is |
@@ -131,6 +139,8 @@ return ['evo_tags' => false];
 Document fields are still there as plain variables — that is aLatteX's own
 `renderView()`, not the parser.
 
+[![Latte template kept in a file, edited in the manager](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/13-manager-template-file.webp)](https://github.com/elcreator/videoassets/blob/main/aPhalcon/13-manager-template-file.mp4)
+
 ## CMS views from Phalcon routes
 
 Route handlers get the DI, so `$app->cms` (Micro) or `$this->cms` (a
@@ -174,6 +184,12 @@ the real one (`$app->request` reads the same superglobals). Whatever the handler
 produces — a Phalcon `Response`, a string, an array, printed output — becomes the
 Laravel response the CMS sends.
 
+[![Micro route rendering a CMS view](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/04-micro-route-view.webp)](https://github.com/elcreator/videoassets/blob/main/aPhalcon/04-micro-route-view.mp4)
+
+[![Array return becomes JSON](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/05-json-route.webp)](https://github.com/elcreator/videoassets/blob/main/aPhalcon/05-json-route.mp4)
+
+[![404 route with a body](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/06-route-404.webp)](https://github.com/elcreator/videoassets/blob/main/aPhalcon/06-route-404.mp4)
+
 ## Replacing the CMS front end
 
 ```php
@@ -197,6 +213,8 @@ the content table's columns and the document's TVs as plain variables:
     <a href="{phalcon('cms')->url($parent)}">up</a>
 {/block}
 ```
+
+[![Front controller serving /demo](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/02-front-controller.webp)](https://github.com/elcreator/videoassets/blob/main/aPhalcon/02-front-controller.mp4)
 
 The template is Latte, and the CMS parser does not run over it: `{{chunk}}`,
 `[[snippet]]` and `[*tv*]` written in the template are text. What a page needs
@@ -228,6 +246,8 @@ Rich-text fields get two filters, both printing the field as markup:
 as the CMS would; keep it for fields where editors use CMS tags, and `|links`
 for plain rich text. In PHP: `$cms->links($html)` and `$cms->parse($html)`.
 
+[![links and evo filters on rich text](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/10-links-evo-filters.webp)](https://github.com/elcreator/videoassets/blob/main/aPhalcon/10-links-evo-filters.mp4)
+
 Menus, sidebars and breadcrumbs come from the same repository:
 
 ```latte
@@ -241,6 +261,8 @@ Menus, sidebars and breadcrumbs come from the same repository:
 `children($parent, $menuOnly)` lists the live children in menu order (with
 `$menuOnly`, without the ones hidden from the menu); `ancestors($id)` lists the
 ids above a document, its parent first.
+
+[![Menus and breadcrumbs from the Documents repository](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/09-menus-breadcrumbs.webp)](https://github.com/elcreator/videoassets/blob/main/aPhalcon/09-menus-breadcrumbs.mp4)
 
 The reads go through the DI's `db` — `Frontend\Documents` is a small
 repository over `site_content`, `site_templates` and the TV tables — so the
@@ -300,6 +322,10 @@ the demo's provider, model and routes over an in-memory sqlite and renders the
 shipped views through the real aLatteX engine; `FrontendTest.php` resolves and
 renders a small document tree the way the front controller does.
 
+[![Installing the demo](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/01-demo-install.webp)](https://github.com/elcreator/videoassets/blob/main/aPhalcon/01-demo-install.mp4)
+
+[![Removing the demo](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/15-demo-remove.webp)](https://github.com/elcreator/videoassets/blob/main/aPhalcon/15-demo-remove.mp4)
+
 ## Development
 
 ```bash
@@ -312,6 +338,13 @@ docker compose -f ci/compose.yaml up serve
 
 See [ci/README.md](ci/README.md) for the docker toolchain and [AGENTS.md](AGENTS.md)
 for the layout.
+
+## Demo clips
+
+- [A CMS document rendered from a route](https://github.com/elcreator/videoassets/blob/main/aPhalcon/07-route-page-site-service.mp4)
+- [Takeover with fallback to the CMS parser](https://github.com/elcreator/videoassets/blob/main/aPhalcon/08-takeover-fallback.mp4)
+- [TV @ bindings evaluated in the view](https://github.com/elcreator/videoassets/blob/main/aPhalcon/11-tv-bindings.mp4)
+- [Weblink redirect and the error page](https://github.com/elcreator/videoassets/blob/main/aPhalcon/12-weblink-and-404-page.mp4)
 
 ## License
 
