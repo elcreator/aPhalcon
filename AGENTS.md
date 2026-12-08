@@ -161,7 +161,7 @@ container, so the unit tests construct it without a CMS.
 | Change how the app is built from config | `Http/Bridge::build()` / `applyHandler()` |
 | Add a Latte function or filter | `Latte/PhalconExtension.php` |
 | Change what `Cms` offers a handler | `src/Cms.php` (and `CmsTest`) |
-| Add a config key | `config/aphalcon.php`, then wherever it is read; document it in README |
+| Add a config key | `config/aphalcon.php`, then wherever it is read; document it in docs/configuration.md |
 | Change the demo | `src/Demo/*`, `demo/views/*`, `demo/config/*`; `DemoTest` pins the output |
 | Change how a path finds a document, or what a page gets as variables | `Frontend/Documents.php` (`resolve()`, `tvs()`), `Frontend/Frontend.php` (`render()`); `FrontendTest` |
 | Change how TV @ bindings are evaluated | `aPhalconServiceProvider::bindTv()` (the core's `ProcessTVCommand()`), `Documents::values()` |
