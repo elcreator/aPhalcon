@@ -3,6 +3,14 @@
 Route handlers get the DI, so `$app->cms` (Micro) or `$this->cms` (a
 controller) reaches the site:
 
+## See it in action
+
+[![Micro route with a CMS view](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/04-micro-route-view.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/04-micro-route-view.mp4)
+
+[![JSON route](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/05-json-route.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/05-json-route.mp4)
+
+[![Route 404](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/06-route-404.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/06-route-404.mp4)
+
 ```php
 final class Api
 {

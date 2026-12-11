@@ -4,6 +4,12 @@ Every Latte template aLatteX renders — a template held in the database, or a
 file the manager's *Template code → In a file → Latte* switch made — gets the
 `{phalcon()}` function:
 
+## See it in action
+
+[![Phalcon services in Latte](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/03-phalcon-services-in-latte.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/03-phalcon-services-in-latte.mp4)
+
+[![links and evo filters](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/10-links-evo-filters.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/10-links-evo-filters.mp4)
+
 ```latte
 <h1>{$pagetitle}</h1>
 <p>{phalcon('greeter')->greet($pagetitle)}</p>

@@ -40,6 +40,10 @@ return [
 ];
 ```
 
+## See it in action
+
+[![Config file](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/14-config-file.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/14-config-file.mp4)
+
 ## What is in the DI before your providers run
 
 | Service | What it is |
