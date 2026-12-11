@@ -6,10 +6,6 @@ return [
     // null → Phalcon\Di\FactoryDefault; or a class name / callable returning a DiInterface
     'di' => null,
 
-## See it in action
-
-[![Config file](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/14-config-file.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/14-config-file.mp4)
-
     // The CMS connection, as a Phalcon PDO adapter under this service name
     'db' => ['connection' => null, 'service' => 'db'],
 
@@ -43,6 +39,10 @@ return [
     ],
 ];
 ```
+
+## See it in action
+
+[![Config file](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/14-config-file.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/14-config-file.mp4)
 
 ## What is in the DI before your providers run
 
