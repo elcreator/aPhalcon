@@ -1,6 +1,8 @@
 # aPhalcon
 
-**Phalcon inside Evolution CMS.**
+aPhalcon helps Evolution CMS developers use Phalcon models, services and routes on a CMS site by running one Phalcon DI on the CMS's own database connection and sharing its Latte templates.
+
+[![Phalcon services in a Latte template](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/03-phalcon-services-in-latte.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/03-phalcon-services-in-latte.mp4)
 
 One Phalcon DI for the site, opened on the CMS's own database credentials, with
 the site's Phalcon models and services in it. Those services are one call away
@@ -50,39 +52,19 @@ php artisan aphalcon:demo:install      # or --force to skip the prompt
 php artisan aphalcon:demo:remove
 ```
 
-Installs one template kept in `views/aphalcon-demo-page.latte`, one document
-at `/demo` (alias `demo`) using it, a Phalcon route set at `/app/` rendering
-`views/aphalcon-demo.latte`, the two parents both of those extend —
-`aphalcon-section.latte` → `aphalcon-base.latte`, a three-level `{extends}`
-chain the way the aLatteX demo lays pages out, with the CMS document and the
-Phalcon route as two roots of the same chain — and, only if the site has none
-of its own,
-`core/custom/config/aphalcon.php` naming the demo's provider and routes and
-`core/custom/config/alattex.php` switching the parser off for file templates.
-Removal deletes only files still identical to what was installed.
-
-The demo config turns `frontend.takeover` on, so the demo page is served by
-the front controller (`X-Rendered-By: aPhalcon`), `/app/page/{id}` renders any
-document from a route through the `site` service, and the stock start page —
-its template in the database — is handed back to the CMS by `fallback`.
-
-The same classes are the test fixtures: `tests/Integration/DemoTest.php` runs
-the demo's provider, model and routes over an in-memory sqlite and renders the
-shipped views through the real aLatteX engine; `FrontendTest.php` resolves and
-renders a small document tree the way the front controller does.
+The demo installs a template, a page at `/demo` and a Phalcon route set at `/app/`; it is also the test fixtures. Details: [docs/demo.md](docs/demo.md).
 
 ## Documentation
 
 - [Configuration](docs/configuration.md): every key of `aphalcon.php`, and what is in the DI before your providers run
 - [Phalcon services on a CMS page](docs/latte.md): `{phalcon()}` in Latte templates
 - [CMS views from Phalcon routes](docs/routes.md): the `/app/...` mount and the `cms` service
+- [The demo](docs/demo.md): what it installs and how the tests reuse it
 - [Replacing the CMS front end](docs/frontend.md): `frontend.takeover`, rich-text filters, menus, `fallback`
 
 ## Videos
 
 All 15 demo clips, by topic: [docs/videos.md](docs/videos.md).
-
-[![Phalcon services in a Latte template](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/03-phalcon-services-in-latte.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/03-phalcon-services-in-latte.mp4)
 
 ## Development
 
