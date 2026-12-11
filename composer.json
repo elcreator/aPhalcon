@@ -1,7 +1,7 @@
 {
   "name": "elcreator/aphalcon",
   "license": "GPL-3.0-or-later",
-  "description": "Phalcon inside Evolution CMS: one DI on the site's database, Phalcon services in Latte templates, and Phalcon routes that render CMS views",
+  "description": "aPhalcon helps Evolution CMS developers use Phalcon models, services and routes on a CMS site by running one Phalcon DI on the CMS's own database connection and sharing its Latte templates.",
   "type": "evolutioncms-plugin",
   "keywords": [
     "evo",
