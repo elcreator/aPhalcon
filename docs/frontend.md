@@ -4,6 +4,14 @@
 'frontend' => ['takeover' => true],
 ```
 
+## See it in action
+
+[![Front controller](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/02-front-controller.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/02-front-controller.mp4)
+
+[![Takeover and fallback](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/08-takeover-fallback.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/08-takeover-fallback.mp4)
+
+[![Weblink and 404 page](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/12-weblink-and-404-page.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aPhalcon/12-weblink-and-404-page.mp4)
+
 With this on, Phalcon answers every front-end request and the CMS renders
 only the manager (its own entry point, `manager/index.php`, never touched).
 A request path is resolved to a document the way the CMS would resolve it —
