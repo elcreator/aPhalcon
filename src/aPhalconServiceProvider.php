@@ -17,6 +17,13 @@ use Phalcon\Di\DiInterface;
 
 class aPhalconServiceProvider extends ServiceProvider
 {
+    /**
+     * Manager icon: a Tabler name for 3.6 (check the installed blade-tabler-icons has it: `svg()` throws on one it
+     * lacks) and Font Awesome 5 for 3.5. No menu entry uses it yet.
+     */
+    public const MODULE_ICON = 'tabler-feather';
+    public const MODULE_ICON_FALLBACK = 'fa fa-feather-alt';
+
     public function register(): void
     {
         $this->mergeConfigFrom(dirname(__DIR__) . '/config/aphalcon.php', 'aphalcon');
